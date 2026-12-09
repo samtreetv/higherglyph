@@ -96,10 +96,12 @@ footer .wrap{display:grid;gap:10px}
     <button class="burger" id="burger" aria-label="Open the menu" aria-expanded="false" aria-controls="links"><span class="orb" data-orb="sun" data-mark="☰"></span></button>
     <ul class="links" id="links">
       <li><a href="#gallery">🎞 Gallery</a></li>
+      <li><a href="#silk">🖨 Silkscreen</a></li>
       <li><a href="#sky">🌅 Sky machine</a></li>
       <li><a href="#how">✏️ How it works</a></li>
       <li><a href="#credits">💛 Credits</a></li>
       <li><a class="go" href="studio.html">✦ Open the studio</a></li>
+      <li><a href="field.html">◎ New UI preview</a></li>
     </ul>
   </div>
 </nav>
@@ -109,9 +111,9 @@ footer .wrap{display:grid;gap:10px}
   <div class="wrap">
     <div>
       <h1>words in.<br><em>glyph films</em> out.</h1>
-      <p class="lede">Type a few lines and get a little film made of stars, dots and letters. Describe a sky, or type pure gibberish, and get one. It's free and open, it runs in your browser, and there's nothing to sign up for.</p>
+      <p class="lede">Type a few lines and get a little film made of letters from seventeen writing systems. Describe a sky, or type pure gibberish, and get one. It's free and open, it runs in your browser, and there's nothing to sign up for.</p>
       <div class="btns"><a class="btn main" href="studio.html">✦ Open the studio</a><a class="btn" href="studio.html#sky">🌅 Make a sky</a></div>
-      <ul class="chips"><li>🎬 22 transitions</li><li>📚 461 icons</li><li>🌅 skies from any words</li><li>🌗 variable density</li><li>🎞 GIF + MP4 out</li><li>📴 works offline</li></ul>
+      <ul class="chips"><li>🔤 letters from 17 scripts</li><li>🖨 silkscreen prints</li><li>🎬 22 transitions</li><li>🌅 skies from any words</li><li>🔗 a film fits in a link</li><li>📦 1 MB a minute</li><li>📴 works offline</li></ul>
     </div>
     <div class="frame"><span class="tab">⭐ now playing</span><img src="hero-sky.gif" alt="A sky made of dots turning from a golden sunset over the sea into a stormy night city" width="480" height="270">
       <div class="prompt">🌅<code id="typer">a golden sunset over the sea!</code></div></div>
@@ -121,6 +123,8 @@ footer .wrap{display:grid;gap:10px}
 <section id="gallery"><div class="wrap">
   <h2>🎞 Gallery</h2>
   <div class="panel"><div class="grid">
+    <figure class="card"><img src="lab-photo.gif" alt="A lit earth and a glossy heart drawn in tiny square marks" loading="lazy"><figcaption><b>Near photo</b>The same engine, with marks small enough to read as a photograph.</figcaption></figure>
+    <figure class="card"><img src="lab-warhol.gif" alt="Four hearts in four pop colour sets" loading="lazy"><figcaption><b>Pop panels</b>Any picture split into four inks, light to dark, in colour sets you pick.</figcaption></figure>
     <figure class="card"><img src="slide.gif" alt="A walker on the spot while hills slide past" loading="lazy"><figcaption><b>Multiplane slide</b>Old-cartoon backgrounds: the character walks on the spot while the world rolls past at different speeds.</figcaption></figure>
     <figure class="card"><img src="density.gif" alt="Four shapes with different dot densities" loading="lazy"><figcaption><b>Variable density</b>Dense edges, sparse middles, ramps and waves, all in the same frame.</figcaption></figure>
     <figure class="card"><img src="ladder.gif" alt="A spiral dragon in dots, asterisks and stars" loading="lazy"><figcaption><b>Glyph ladder</b>Tiny dots where it's dense, big stars where it's sparse.</figcaption></figure>
@@ -128,6 +132,18 @@ footer .wrap{display:grid;gap:10px}
     <figure class="card"><img src="rebuild.gif" alt="A slit-scan transition then a rebuild" loading="lazy"><figcaption><b>Slit + rebuild</b>Each strip at a different moment, then the next picture built from the last one's pieces.</figcaption></figure>
     <figure class="card"><img src="orb.gif" alt="A glowing orb with a plus, drawn in dots" loading="lazy"><figcaption><b>Your picture, in marks</b>Drop any image and it becomes a formation of dots.</figcaption></figure>
   </div></div>
+</div></section>
+
+<section id="silk"><div class="wrap">
+  <h2>🖨 Silkscreen</h2>
+  <div class="panel">
+    <p style="margin:0 0 14px;line-height:1.6;color:#fff">Each ink is its own pass through the screen, the black photo layer goes on last, and every flaw of a real print is a dial: <b style="color:var(--word);font-weight:400">slip</b>, <b style="color:var(--word);font-weight:400">twist</b>, <b style="color:var(--word);font-weight:400">starve</b>, <b style="color:var(--word);font-weight:400">flood</b>, <b style="color:var(--word);font-weight:400">squeegee</b>, <b style="color:var(--word);font-weight:400">black slip</b> and <b style="color:var(--word);font-weight:400">boil</b> (a fresh pull 4 times a second).</p>
+    <div class="grid">
+      <figure class="card"><img src="silk-boil.gif" alt="Four silkscreened hearts reprinting with shifting misregistration" loading="lazy"><figcaption><b>Boil</b>A new pull every quarter second, every flaw on.</figcaption></figure>
+      <figure class="card"><img src="silk-worlds.gif" alt="Four silkscreened worlds with starved and flooded ink" loading="lazy"><figcaption><b>Starved + flooded</b>Ink runs thin in streaks and pools in patches.</figcaption></figure>
+    </div>
+    <div class="wide"><img src="silk-sheet.jpg" alt="Eight silkscreen settings side by side" loading="lazy"></div>
+  </div>
 </div></section>
 
 <section id="sky"><div class="wrap">
@@ -147,7 +163,7 @@ footer .wrap{display:grid;gap:10px}
   + text:HELLO col #1f3ce0</pre></div>
     <div class="step"><h3>Pick a sky + a turn</h3><p>Give it a background from any words, and a transition with optional lens extras.</p><pre>sky "stormy purple night!"
 turn wipe dir 0 with aberr .6</pre></div>
-    <div class="step"><h3>Take it home</h3><p>Export a looping GIF or an MP4, at any size. Nothing leaves your device.</p><pre>⬇ GIF · MP4 · frame</pre></div>
+    <div class="step"><h3>Take it home</h3><p>Export a GIF or an MP4 (📦 tiny: about 1 MB a minute), or send the film itself as a link. Nothing leaves your device.</p><pre>⬇ GIF · MP4 · 🔗 film link</pre></div>
   </div>
   <div class="btns" style="margin-top:28px;justify-content:center"><a class="btn main" href="studio.html">✦ Open the studio</a><a class="btn" href="scores.zip">⬇ example scores (.zip)</a></div>
 </div></section>

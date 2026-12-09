@@ -1,29 +1,38 @@
 # ✦ HIGHERGLYPH
 
-**Words in, glyph films out.** Type a few lines and get a little film made of stars, dots and letters. It runs entirely in your browser: free, open, no accounts.
+**Words in, glyph films out.** Type a few lines and get a little film made of letters from seventeen writing systems. It runs entirely in your browser: free, open, no accounts.
 
-👉 **Open it:** the site's home page, then **✦ Open the studio** (`studio.html`).
+👉 **Open it:** the home page, then **✦ Open the studio** (`studio.html`).
 
+## ✨ New in this update
 | | |
 |---|---|
-| 🎬 22 transitions | dissolve → page peel, plus rewind · slit · rebuild · change · cast · multiplane · timelapse |
-| 🌅 sky machine | any words (even gibberish) → 12 rotary dials → a sky of glyphs |
-| 🌗 variable density | dense edges, sparse middles, ramps, waves, a glyph ladder |
-| 📚 461 icons | 10 world-building drawers + 12 materials |
-| 🎞 export | looping GIF, MP4, single frames, all made on your device |
+| 🔤 **Glyph matter** | the default material is now letters from 17 scripts; anything in motion turns into odd symbols (※ ⁂ ⌘) and lands back as a letter |
+| 🖨 **Silkscreen** | `silk` line: each ink is its own pass, the black screen goes last; dials for slip, twist, starve, flood, squeegee, black slip and boil |
+| 🎨 **Picture modes** | `raw` true colour · `tone a,b,c,d` your own inks · `under` colour tiles behind letters · `mark px` near-photo · `grade -1` real halftone |
+| 🔗 **Film in a link** | the score is squeezed into the link itself (~1–2 KB); whoever opens it watches the film, drawn fresh at any size |
+| 📦 **Tiny export** | AV1 when the browser can (else H.264), about 1 MB a minute at 1080p; MP4s now export at the film's own steps (up to 2× faster) |
+| 🔲 **Stepped sparkle** | twinkle, rain, snow and grain change a few times a second; ~15–35% smaller H.264 files |
+| 🐛 **Fixed** | a page's `hold` (e.g. `page 4 hold twinkle`) now reaches everything on the page |
+
+## Also inside
+🎬 22 transitions · 🌅 sky machine (any words → 12 rotary dials → a sky) · 🌗 variable density · 🎞 layers, parallax and sliding backgrounds · 📚 461 icons · 12 materials
 
 ## Files
-- `index.html` · the landing page
-- `studio.html` · the whole studio in one file (works offline after the first load; the button font comes from Google Fonts when online)
+- `index.html` · the landing page · `studio.html` · the whole studio in one file
 - `scores.zip` · example `.score` files: drop one on the studio to play it
-- `*.gif`, `sky-machine.jpg` · gallery
+- `*.gif`, `*.jpg` · gallery
 
-## A score, in four lines
+## A silkscreen in five lines
 ```
-film paper #fafaf8 fps 12 mark dot pitch .04
-sky "a golden sunset over the sea!"
-page 4 in rise hold bob
-  + icon:sailboat col #15151c size .8 at .7,-.78
+film paper #fafaf8 mark glyph pitch .03 floor off
+page 4 hold still
+  silk reg .05 twist 1.5 starve .3 flood .3 key .02 boil 1
+  + image:heartsq size 1.6 tone #ff8fc8,#ffe14d,#3b82ff,#111111
 ```
 
 Credits and licences: see `LICENSES.md`.
+
+
+## ◎ New UI preview (field)
+`field.html` is a side branch of the interface: stage landing, logo menu, binder tabs, vending machine, B1-RD and AX-OL, undo with a visible cache, and PiP tools (wavecut, chromatic playground). The studio (`studio.html`) is unchanged.
