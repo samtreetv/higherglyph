@@ -39,3 +39,6 @@ Credits and licences: see `LICENSES.md`.
 
 ## ✶ Dingbat dictionary (dingbats.html)
 Type words ("kid shooting basketball", "bar graph") and the page draws matching symbols in glyphs, from 7,980 open symbols. Four mark shelves switch the symbols that fill each shape. Demo film: `glyph-story.mp4`.
+
+## 🌈 Rainbow poly light (poly.html)
+Type a word and move your pointer: each letter is a bevelled, faceted surface whose facets take a rainbow colour from the way they face and a glow from the light. Looks: smooth, poly facets, iridescent; cream or dark ground. Film: `rainbow-poly.mp4`.
