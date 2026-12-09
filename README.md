@@ -36,3 +36,6 @@ Credits and licences: see `LICENSES.md`.
 
 ## ◎ New UI preview (field)
 `field.html` is a side branch of the interface: stage landing, logo menu, binder tabs, vending machine, B1-RD and AX-OL, undo with a visible cache, and PiP tools (wavecut, chromatic playground). The studio (`studio.html`) is unchanged.
+
+## ✶ Dingbat dictionary (dingbats.html)
+Type words ("kid shooting basketball", "bar graph") and the page draws matching symbols in glyphs, from 7,980 open symbols. Four mark shelves switch the symbols that fill each shape. Demo film: `glyph-story.mp4`.
