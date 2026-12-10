@@ -34,7 +34,7 @@ page 4 hold still
 Credits and licences: see `LICENSES.md`.
 
 
-## ◎ New UI preview (field)
+## ◎ Home (index.html)
 `field.html` is a side branch of the interface: stage landing, logo menu, binder tabs, vending machine, B1-RD and AX-OL, undo with a visible cache, and PiP tools (wavecut, chromatic playground). The studio (`studio.html`) is unchanged.
 
 ## ✶ Dingbat dictionary (dingbats.html)
@@ -42,3 +42,6 @@ Type words ("kid shooting basketball", "bar graph") and the page draws matching 
 
 ## 🌈 Rainbow poly light (poly.html)
 Type a word and move your pointer: each letter is a bevelled, faceted surface whose facets take a rainbow colour from the way they face and a glow from the light. Looks: smooth, poly facets, iridescent; cream or dark ground. Film: `rainbow-poly.mp4`.
+
+
+**Site map:** `index.html` is the HIGHERGLYPH interface (stage, binders, vending, B1-RD, AX-OL, touch mode, draw with words). The original landing with gallery and credits is now `about.html`. `field.html` stays as the same interface for old links.
