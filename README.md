@@ -40,15 +40,19 @@ Credits and licences: see `LICENSES.md`.
 ## ✶ Dingbat dictionary (dingbats.html)
 Type words ("kid shooting basketball", "bar graph") and the page draws matching symbols in glyphs, from 7,980 open symbols. Four mark shelves switch the symbols that fill each shape. Demo film: `glyph-story.mp4`.
 
-## 🚪 The ride (ride.html)
-One road of dots with six doors: **call · make · sing · play · read · grow**. Ride through a door and its places stand around you. In front of each place are the same three arches: **READ** (what it is and the one idea it teaches), **SHARE** (its link), **OWN** (its code). Forward is where the morning is: one trip round the road is one day.
+## 🚪 The ride (index.html, also ride.html)
+You start as an orb. The plus inside it becomes four glass paths on a round hill of cherry trees, and one of them is the road. Six doors stand along it: **call · make · sing · play · read · grow**. Ride through a door and its places stand around you. In front of each place are the same three arches: **READ** (what it is and the one idea it teaches), **SHARE** (its link), **OWN** (its code). Forward is where the morning is: one trip round the road is one day.
 
 - Phone: push up to go, touch a door, pull down to leave.
 - Laptop: arrow keys, Enter to go in, Escape to leave, 1 to 6 fold the land.
+- Touch a cherry tree and its six flowers are the six doors. Pick one and you fly there.
+- What you can touch is made of glyphs. The ground is smooth, so what is alive stands out.
 - One file, no account, no build step. It keeps one small note on your own device: which doors you have been through.
+
+The meadow comes from BIRDSONG, the terraces from Treescape, the blue glass and the oil colours from TREEKID. The home page before this one lives on at `orb.html`.
 
 ## 🌈 Rainbow poly light (poly.html)
 Type a word and move your pointer: each letter is a bevelled, faceted surface whose facets take a rainbow colour from the way they face and a glow from the light. Looks: smooth, poly facets, iridescent; cream or dark ground. Film: `rainbow-poly.mp4`.
 
 
-**Site map:** `index.html` is the HIGHERGLYPH interface (stage, binders, vending, B1-RD, AX-OL, touch mode, draw with words). The original landing with gallery and credits is now `about.html`. `field.html` stays as the same interface for old links.
+**Site map:** `index.html` is the ride. `orb.html` is the orb that opens any file. `field.html` is the HIGHERGLYPH interface (stage, binders, vending, B1-RD, AX-OL, touch mode, draw with words). The original landing with gallery and credits is now `about.html`.

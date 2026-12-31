@@ -536,7 +536,7 @@ float s1(float v){v=clamp(v,0.,1.);return v*v*(3.-2.*v);}
 float lane(vec2 w){return min(abs(w.x-rdx(w.y))/sqrt(1.+rdd(w.y)*rdd(w.y)),abs(dot(w-mo.xy,vec2(${f1(Math.sin(TH))},${f1(Math.cos(TH))}))));}
 float hgt(vec2 w){vec2 e=w-mo.xy;float r=length(e);if(mo.z<.002||r>=45.)return 0.;float d=(45.-r)/4.,h=clamp(.5+.5*(d-10.)/1.6,0.,1.);d=mix(d,10.,h)-1.6*h*(1.-h);float f=d-floor(d),ra=s1((lane(w)-2.9)/2.2);
  return mo.z*${f1(MK)}*(d+ra*(s1((f-.31)/.38)-f));}`;
-const GND=`precision highp float;uniform vec2 R,cam,fw,cm;uniform float zoom,per,gz,tm,px,dim,nite,warm,rg,day0,gk,oz,L;uniform vec3 S1,S2,S3,S4,hz,rip,me;uniform vec4 sun,clr,dA[3],dB[3],sh[12];uniform vec3 dc[3];uniform sampler2D dtx;${HGT}
+const GND=`precision highp float;uniform vec2 R,cam,fw,cm;uniform float zoom,per,gz,tm,px,dim,nite,warm,rg,day0,gk,oz,L,cla;uniform vec3 S1,S2,S3,S4,hz,rip,me;uniform vec4 sun,clr,dA[3],dB[3],sh[12];uniform vec3 dc[3];uniform sampler2D dtx;${HGT}
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 vec3 g3(float t,vec3 a,vec3 b,vec3 c,vec3 d){return t<.16?mix(a,b,t/.16):t<.5?mix(b,c,(t-.16)/.34):mix(c,d,min(1.,(t-.5)/.5));}
 /* the sky in any direction */
@@ -578,7 +578,7 @@ vec3 ground(vec3 P,float Y){vec2 w=P.xy,e=w-mo.xy;float q=1./max(.05,1.+Y*per),r
  {vec2 o=w-me.xy;float d=length(o),ht=max(0.,oz-1.7-P.z);c*=1.-.42*exp(-d*d/1.5)*exp(-ht*.6);c+=mix(vec3(.16,.42,1.),vec3(.45,.62,1.),exp(-d*d/3.))*exp(-d*d/11.)*(.10+.42*nite);float rn=d-2.35;vec3 sp=.5+.5*cos(6.2832*(rn*.9+vec3(0.,.33,.67)));c+=sp*exp(-rn*rn*3.4)*(.055+.12*nite);}
  {float t=tm-rip.z;if(t>0.&&t<9.){float d=length(w-rip.xy);c*=1.+.55*exp(-pow((d-t*19.)/4.,2.))*exp(-t*.5);}}
  float fg=smoothstep(50.,700.,Y)*(1.-L);c=mix(c,mix(S1,hz,.35)*mix(.96,.62,nite),fg*.66);c=mix(c,S1*mix(1.,.8,nite),smoothstep(500.,5000.,Y)*.75*(1.-L));
- {vec2 s=(gl_FragCoord.xy-R*.5)/px,v=max(abs(s-clr.xy)-clr.zw,0.);if(clr.z>0.)c*=1.-.40*(1.-smoothstep(0.,60.,length(v*vec2(1.,1.5))));}
+ {vec2 s=(gl_FragCoord.xy-R*.5)/px,v=max(abs(s-clr.xy)-clr.zw,0.);if(clr.z>0.)c*=1.-.40*cla*(1.-smoothstep(0.,60.,length(v*vec2(1.,1.5))));}
  return c;}`;
 /* a tiny program holder */
 const prog=(v,f,...at)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.linkProgram(p);const L={},u=n=>L[n]??=gl.getUniformLocation(p,n);return{p,u,a:at.map(n=>gl.getAttribLocation(p,n)),
@@ -590,7 +590,7 @@ function light(){const p=NOW.p;let i=1;while(p>SUNL[i][0])i++;const a=SUNL[i-1],
 /* how much of the smooth floor is here. ask for a red field, white space or sky and it steps aside */
 const floorK=()=>S.dor*(1-Math.min(1,Math.max(S.air,S.bare*(S.place==='land'?1:0),S.red)));
 const SUNP=[0,0,0,0];
-function groundSet(P){const{f,u}=P,o=orbAt(),on=ready&&S.place==='land',L3=on?DOORS.slice().sort((a,b)=>a.r-b.r):[];f('R',W,H);f('cam',V.cx,V.cz);f('fw',Math.sin(S.yaw),Math.cos(S.yaw));f('cm',V.tilt,Math.max(.03,V.up));f('zoom',V.zoom);f('per',V.per);f('gz',V.gz);f('L',V.L);f('tm',still?0:S.t);f('px',dpr);f('dim',NOW.dim);f('nite',LT[0]);f('warm',LT[1]);f('day0',LT[2]);f('rg',S.place==='ring'?1:0);f('oz',o[2]);f('me',o[0],o[1],0);f('mo',MX,nearY(0),S.gd);f('rip',...S.rip);f('clr',...S.clr);f('sun',...SUNP);['S1','S2','S3','S4','','hz'].forEach((n,i)=>{if(n)f(n,...NOW.c[i])});gl.uniform1i(u('dtx'),1);
+function groundSet(P){const{f,u}=P,o=orbAt(),on=ready&&S.place==='land',L3=on?DOORS.slice().sort((a,b)=>a.r-b.r):[];f('R',W,H);f('cam',V.cx,V.cz);f('fw',Math.sin(S.yaw),Math.cos(S.yaw));f('cm',V.tilt,Math.max(.03,V.up));f('zoom',V.zoom);f('per',V.per);f('gz',V.gz);f('L',V.L);f('tm',still?0:S.t);f('px',dpr);f('dim',NOW.dim);f('nite',LT[0]);f('warm',LT[1]);f('day0',LT[2]);f('rg',S.place==='ring'?1:0);f('oz',o[2]);f('me',o[0],o[1],0);f('mo',MX,nearY(0),S.gd);f('rip',...S.rip);f('clr',...S.clr);{const p=plates.find(p=>p.live);f('cla',inv||S.place==='ring'?1:p?sm(.35,.95,p.form):0)}f('sun',...SUNP);['S1','S2','S3','S4','','hz'].forEach((n,i)=>{if(n)f(n,...NOW.c[i])});gl.uniform1i(u('dtx'),1);
   for(let i=0;i<3;i++){const d=L3[i],a=d?S.dor*d.open*sm(130,90,d.r):0;f('dA['+i+']',d?d.x:0,d?d.y:0,d?Math.sin(d.rot):0,d?Math.cos(d.rot):1);f('dB['+i+']',d?d.i:0,a,d?d.hs:20,d?d.su:0);f('dc['+i+']',...(d?d.av:[0,0,0]))}
   const Q=on?wild.filter(w=>w.g>.2&&Math.hypot(w.x-V.cx,w.y-V.cz)<60).sort((a,b)=>Math.hypot(a.x-S.x,a.y-S.y)-Math.hypot(b.x-S.x,b.y-S.y)):[];for(let i=0;i<12;i++){const w=Q[i];f('sh['+i+']',w?w.x:0,w?w.y:0,w?(w.sp==='cherry'?5.6:w.sp==='apple'?5:3.2)*w.scl:1,w?Math.min(1,w.g)*S.dor:0)}}
 /* the mound itself: a wheel of 92 rings, lifted by the same sums */
@@ -815,10 +815,10 @@ function cherry(){const D=[],N=[[0,0,0]],par=[-1],at=[];for(let i=0;i<330;i++){c
   return{D,A:[[-5.1,-2.6,8.4],[0,-3,9.4],[5.1,-2.6,8.4],[-5.1,-2.8,4.7],[0,-3.2,5.4],[5.1,-2.8,4.7]],H:10.4}}
 /* where they stand: pairs along the four arms of the plus, then a few in each quarter, always on the flat of a step */
 function orchard(){kinds.cherry=seedOf(cherry);const c=Math.cos(TH),s=Math.sin(TH),step=r=>45-4*Math.round((45-r)/4),put=(sp,x,y,scl)=>wild.push({sp,x:MX+x,y,r:hash(x,y)*TAU,scl:scl*(.88+.24*hash(x,y,2)),g:0,mo:1});
-  for(const e of[-1,1])for(const r0 of[17,29,41,53])for(const w of[-1,1]){const o=w*(r0>45?8.6:6.2+.05*r0);{/* along the road, which bends */const y=e*r0*Math.cos(TH)*.98,a=dir(y);let x=road(y)-MX+Math.cos(a)*o,q=y-Math.sin(a)*o;const l=Math.hypot(x,q),k=r0<45?step(l)/l:1;if(r0<45)put('cherry',x*k,q*k,.60)}
+  for(const e of[-1,1])for(const r0 of[17,29,41,53])for(const w of[-1,1]){const o=w*(r0>45?8.6:6.2+.05*r0);{/* along the road, which bends */const y=e*r0*Math.cos(TH)*.98,a=dir(y);let x=road(y)-MX+Math.cos(a)*o,q=y-Math.sin(a)*o;const l=Math.hypot(x,q),k=r0<45?step(l)/l:1;/* not in front of the first door or the last */if(r0<(w===-e?35:45))put('cherry',x*k,q*k,.60)}
     {let x=c*e*r0+s*o,y=-s*e*r0+c*o;const l=Math.hypot(x,y),k=r0<45?step(l)/l:1;put('cherry',x*k,y*k,.60)}}
   let i=0;for(let q=0;q<4;q++)for(const[r,a]of[[25,.5],[33,.30],[33,.70],[41,.5]]){const g=TH+(q+a)*TAU/4;put(['bush','rose','sun','bush','rose'][i++%5],Math.sin(g)*r,Math.cos(g)*r,.5)}
-  for(let q=0;q<4;q++)for(const a of[.30,.70]){const g=TH+(q+a)*TAU/4;put('cherry',Math.sin(g)*50,Math.cos(g)*52,.85)}}
+  for(let q=0;q<4;q++)for(const a of[.30,.70]){if(a>.5&&(q===3||q===1))continue;const g=TH+(q+a)*TAU/4;put('cherry',Math.sin(g)*50,Math.cos(g)*52,.85)}}
 /* petals. a few let go by themselves, and a tree lets go of many when you brush past it or touch it */
 const PN=170,petal=[];let pbuf=null,pnext=0;for(let i=0;i<PN;i++)petal.push({on:0,x:0,y:0,z:0,u:0,v:0,w:0,a:0,t:0});
 function drop(t,n){for(let i=0;i<n;i++){const p=petal[pnext=(pnext+1)%PN],a=Math.random()*TAU,q=Math.sqrt(Math.random())*5.4*t.scl;Object.assign(p,{on:1,x:t.x+Math.cos(a)*q,y:t.y+Math.sin(a)*q,z:hgt(t.x,t.y)+(5+Math.random()*4.2)*t.scl,u:0,v:0,w:-.2,a:Math.random()*TAU,t:0,c:PINK[1+Math.random()*3|0]})}}
@@ -826,7 +826,7 @@ function petals(){if(S.gd<.3||S.place!=='land'){return}for(const t of wild){if(t
   const wx=.9+.5*Math.sin(S.t*.4),wy=.5*Math.cos(S.t*.31);for(const p of petal){if(!p.on)continue;p.t+=1/60;if(p.on===1){/* a petal falls like paper: it slides sideways, stalls, and slides back */p.a+=(2.2+Math.sin(p.t*1.7+p.a))/60;p.u+=((wx+Math.cos(p.a)*2.3)-p.u)*.05;p.v+=((wy+Math.sin(p.a*.8)*1.5)-p.v)*.05;p.w+=((-1.55+.9*Math.abs(Math.sin(p.a)))-p.w)*.08;
       /* your orb pushes the air */const dx=p.x-S.x,dy=p.y-S.y,d=Math.hypot(dx,dy);if(d<5&&Math.abs(S.v)>4){const k=(5-d)*.02*Math.abs(S.v)/10;p.u+=dx/d*k*3;p.v+=dy/d*k*3;p.w+=k*2}
       p.x+=p.u/60;p.y+=p.v/60;p.z+=p.w/60;const g=hgt(p.x,p.y)+.08;if(p.z<=g){p.z=g;p.on=2;p.t=0}}else if(p.t>7)p.on=0}}
-function petalDraw(zoom){if(S.gd<.3||S.place!=='land')return;pbuf=pbuf||dyn(PN*3);const F=pbuf.F;let k=0,any=0;for(const p of petal)for(let j=0;j<3;j++){const o=k++*7;if(!p.on){F[o]=1e6;continue}any=1;const r=.17*(j-1),fl=p.on===1?Math.cos(p.a*1.6):1,c=p.c;F[o]=p.x+Math.cos(p.a)*r;F[o+1]=p.y+Math.sin(p.a)*r;F[o+2]=p.z+Math.sin(p.a*1.6)*r*(p.on===1?1:0);F[o+3]=p.on===2?cl((p.t-4)/3)*.99:.01;F[o+4]=c[0]*(.86+.14*fl);F[o+5]=c[1]*(.80+.20*fl);F[o+6]=c[2]*(.84+.16*fl)}if(!any)return;send(pbuf);draw(pbuf,0,0,0,1,Math.max(1.8,zoom*.20),0,0,.2,{keep:1,flt:1})}
+function petalDraw(zoom){if(S.gd<.3||S.place!=='land')return;pbuf=pbuf||dyn(PN*3);const F=pbuf.F;let k=0,any=0;for(const p of petal)for(let j=0;j<3;j++){const o=k++*7;if(!p.on){F[o]=1e6;continue}any=1;const r=.115*(j-1),fl=p.on===1?Math.cos(p.a*1.6):1,c=p.c;F[o]=p.x+Math.cos(p.a)*r;F[o+1]=p.y+Math.sin(p.a)*r;F[o+2]=p.z+Math.sin(p.a*1.6)*r*(p.on===1?1:0);F[o+3]=p.on===2?cl((p.t-4)/3)*.99:.01;F[o+4]=c[0]*(.86+.14*fl);F[o+5]=c[1]*(.80+.20*fl);F[o+6]=c[2]*(.84+.16*fl)}if(!any)return;send(pbuf);draw(pbuf,0,0,0,1,Math.max(1.8,zoom*.235),0,0,.2,{keep:1,flt:1})}
 /* touch a tree and its six biggest flowers are the six doors. pick one and you fly there, over the horizon */
 function treeAt(x,y){if(S.map!=='doors'||S.gd<.5||S.lift>.4)return null;let b=null,bq=0;for(const t of wild){if(t.sp!=='cherry'||t.g<.8)continue;const[sx,sy,q]=proj0(t.x,t.y,hgt(t.x,t.y)+6.2*t.scl),z=V.zoom*q*t.scl;if(q<.45||q>2.6)continue;if(Math.abs(x-sx)<5.6*z&&y>sy-4*z&&y<sy+6.6*z*V.up&&q>bq){b=t;bq=q}}return b}
 function portTo(d){rideTo(d);S.ride.port=1;S.rip=[S.x,S.y,S.t]}
