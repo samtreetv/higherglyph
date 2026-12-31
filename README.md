@@ -40,6 +40,13 @@ Credits and licences: see `LICENSES.md`.
 ## ✶ Dingbat dictionary (dingbats.html)
 Type words ("kid shooting basketball", "bar graph") and the page draws matching symbols in glyphs, from 7,980 open symbols. Four mark shelves switch the symbols that fill each shape. Demo film: `glyph-story.mp4`.
 
+## 🚪 The ride (ride.html)
+One road of dots with six doors: **call · make · sing · play · read · grow**. Ride through a door and its places stand around you. In front of each place are the same three arches: **READ** (what it is and the one idea it teaches), **SHARE** (its link), **OWN** (its code). Forward is where the morning is: one trip round the road is one day.
+
+- Phone: push up to go, touch a door, pull down to leave.
+- Laptop: arrow keys, Enter to go in, Escape to leave, 1 to 6 fold the land.
+- One file, no account, no build step. It keeps one small note on your own device: which doors you have been through.
+
 ## 🌈 Rainbow poly light (poly.html)
 Type a word and move your pointer: each letter is a bevelled, faceted surface whose facets take a rainbow colour from the way they face and a glow from the light. Looks: smooth, poly facets, iridescent; cream or dark ground. Film: `rainbow-poly.mp4`.
 
