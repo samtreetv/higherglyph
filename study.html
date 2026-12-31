@@ -393,7 +393,7 @@ function tick(){
   for(const g of garden){if(g.live)g.grow=Math.min(1.25,g.grow+1/60/1.45);else{g.wilt+=1/60/1.5;g.grow=Math.min(g.grow,1.25*(1-sm(.42,1,g.wilt)))}g.f.forEach((f,i)=>{f.s=ease(f.s,g.live&&g.grow>.7+i*Math.min(.09,.5/g.f.length)?1:0,g.live?5:f.eat?6:4.4);if(!g.live)f.fall+=1/60})}
   for(let i=garden.length-1;i>=0;i--)if(!garden[i].live&&garden[i].wilt>=1){for(const f of garden[i].f)gl.deleteBuffer(f.b);garden.splice(i,1)}
   if(inv){inv.g=Math.max(0,Math.min(1.3,inv.g+(inv.live?1/60/.75:-1/60/.4)));inv.f.forEach(f=>f.s=ease(f.s,inv.live&&inv.g>f.at?1:0,inv.live?7:11));if(!inv.live&&inv.g<=0){for(const f of inv.f)gl.deleteBuffer(f.b);gl.deleteBuffer(inv.vine.b);inv=null}}
-  const og=garden.find(g=>g.live);for(const w of wild){const d=Math.hypot(w.x-S.x,w.y-S.y),room2=og&&!og.host?sm(11,19,Math.hypot(w.x-og.x,w.y-og.y)):1;let rm=room2;if(w.mo?S.map!=='doors'||S.gd<.4:S.map==='doors')rm=0;/* a wall of pictures is up: the land folds its trees away in front of it */if(S.wall&&w.mo)rm=Math.min(rm,ST.l>4?1:sm(S.wall.r*1.5,S.wall.r*1.9,Math.hypot(w.x-S.wall.x,w.y-S.wall.y)));if(0)for(const o of DOORS)if(o.n)rm=Math.min(rm,sm(15,21,Math.hypot(w.x-o.x-o.n[0]*8,w.y-o.y-o.n[1]*8)),sm(8,12,Math.hypot(w.x-o.mx,w.y-o.my)));w.g=ease(w.g,land&&(S.map!=='doors'||S.dor>.6)?1.2*rm*(1-sm(34,66,d)):0,w.own?1.1:1.5)}}
+  const og=garden.find(g=>g.live);for(const w of wild){const d=Math.hypot(w.x-S.x,w.y-S.y),room2=og&&!og.host?sm(11,19,Math.hypot(w.x-og.x,w.y-og.y)):1;let rm=room2;if(w.mo?S.map!=='doors'||S.gd<.4:S.map==='doors')rm=0;/* a wall of pictures is up: the land folds its trees away in front of it */if(S.wall&&w.mo)rm=Math.min(rm,ST.l>4&&ST.l<8?1:sm(S.wall.r*1.5,S.wall.r*1.9,Math.hypot(w.x-S.wall.x,w.y-S.wall.y)));if(0)for(const o of DOORS)if(o.n)rm=Math.min(rm,sm(15,21,Math.hypot(w.x-o.x-o.n[0]*8,w.y-o.y-o.n[1]*8)),sm(8,12,Math.hypot(w.x-o.mx,w.y-o.my)));w.g=ease(w.g,land&&(S.map!=='doors'||S.dor>.6)?1.2*rm*(1-sm(34,66,d)):0,w.own?1.1:1.5)}}
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;const look={k:0,x:0,y:0};
 function render(){
@@ -419,7 +419,7 @@ function render(){
   const yo=orbAt();intro.draw(zoom);
   all=things.reduce((a,t)=>a+t.n,0)+line.n+you.n+ground.n*49;
   wear(zoom);streak(zoom);shoalDraw();
-  sprouts(zoom);petalDraw(zoom);crown(zoom);youDraw(zoom);names();noteDraw();stDraw();helpDraw();tubeDraw();
+  sprouts(zoom);petalDraw(zoom);rainDraw(zoom);crown(zoom);youDraw(zoom);names();noteDraw();stDraw();helpDraw();tubeDraw();
   $('read').textContent=S.place==='orb'?'':S.place==='page'?`${Math.max(0,Math.round(page_.wpm()))} words a minute`:`${dots.toLocaleString('en')} dots`;
   {const n=S.bg[0]+S.bg[1]<1.42;if(n!==S.night){S.night=n;document.body.classList.toggle('night',n)}}
   offer();const base2=proj0(S.x-Math.sin(S.yaw)*2,S.y-Math.cos(S.yaw)*2,0),bx=S.x-Math.sin(S.yaw)*2,by=S.y-Math.cos(S.yaw)*2;
@@ -568,7 +568,7 @@ float hgt(vec2 w){float rr=length(w);if(mo.z<.002)return 0.;
  else if(k<4.5)h=(1.6+1.6*cos(r*.46))*exp(-r*.014)*s1(r/9.);
  else h=2.2*s1(.5+.5*cos(8.*p+r*.24))*s1(.5+.5*cos(13.*p-r*.155))*s1((r-8.)/8.);
  return mo.z*h*E*ra;}`;
-const GND=`precision highp float;uniform vec2 R,cam,fw,cm,mnd;uniform float zoom,per,gz,tm,px,dim,nite,warm,rg,day0,gk,oz,L,cla;uniform vec3 S1,S2,S3,S4,hz,rip,me,wr;uniform vec4 sun,clr,gm,dA[3],dB[3],sh[12];uniform vec3 dc[3];uniform sampler2D dtx,ctx,htx;uniform vec4 sndv;uniform vec3 pga,pgb,pra,prb;uniform float pk;${HGT}
+const GND=`precision highp float;uniform vec2 R,cam,fw,cm,mnd;uniform float zoom,per,gz,tm,px,dim,nite,warm,rg,day0,gk,oz,L,cla;uniform vec3 S1,S2,S3,S4,hz,rip,me,wr;uniform vec4 sun,clr,gm,dA[3],dB[3],sh[12];uniform vec3 dc[3];uniform sampler2D dtx,ctx,htx;uniform vec4 sndv;uniform vec3 pga,pgb,pra,prb;uniform float pk,ctl,ct2;${HGT}
 #define CT(a) texture2D(ctx,a)
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 vec3 g3(float t,vec3 a,vec3 b,vec3 c,vec3 d){return t<.16?mix(a,b,t/.16):t<.5?mix(b,c,(t-.16)/.34):mix(c,d,min(1.,(t-.5)/.5));}
@@ -578,6 +578,9 @@ vec4 soft(float i,vec2 q){if(q.x<.004||q.x>.996||q.y<.004||q.y>.996)return vec4(
 /* a piece of blue sky with clouds in it. the roads and the lake are made of this */
 vec4 blue(vec2 w){vec2 u=w*.0165+vec2(tm*.0021,tm*.0011);vec4 a=CT(u),b=CT(u*2.7+.3),c=CT(u*6.3+.7);float pf=a.r*.62+b.r*.28+c.r*.10,cv=smoothstep(.505,.655,a.a*.62+b.b*.22+(pf-.78)*.95+.08);float li=clamp(.62+(pf-CT(u+vec2(-.011,.009)).r*.62-b.r*.28-c.r*.10)*3.,0.,1.);return vec4(mix(mix(vec3(.62,.80,1.),mix(prb,vec3(1.),.45),pk),vec3(1.),li),cv);}
 float wrap(float a){return a-6.2831853*floor(a/6.2831853+.5);}
+float elev(vec2 w){float r=length(w);vec2 f=mix(vec2(.0085,.022),vec2(.0135,.034),ctl*(1.-L));float a=mix(.80,.66,ctl*(1.-L));return hgt(w)*mix(.72,.62,ctl)+(gn(w*f.x+3.)*a+gn(w*f.y+9.)*(1.-a))*mix(11.,9.,ctl)*smoothstep(46.,mix(130.,110.,ctl),r)-r*.012*(1.-ctl);}
+/* land drawn as lines of equal height */
+vec3 lines(vec2 w,float Y,float q,vec3 c,float n){float ec=elev(w),o=mix(.35,3.,L),gx=elev(w+vec2(o,0.))-ec,gy=elev(w+vec2(0.,o))-ec,g2=length(vec2(gx,gy))/o+.0008,k=mix(1.25,.62,L),d=abs(fract(ec*k)-.5)/(k*g2),wd=mix(.10,.62,L)+.75/(zoom*px*q);float ln=1.-smoothstep(wd*.45,wd,d);ln*=smoothstep(.012,.05,g2)*(1.-smoothstep(150.,420.,Y)*(1.-L));vec3 p=mix(pga,pgb,clamp(dot(c,vec3(.3,.59,.11))*.55+.42,0.,1.));p*=.90+.16*clamp(n,0.,1.);return mix(p,vec3(.17,.17,.20),ln*.80);}
 vec3 ground(vec3 P,float Y){vec2 w=P.xy;float q=1./max(.05,1.+Y*per),rr=length(w),l0=rsd(w),an=rr>60.?atan(w.x,w.y):0.;
  vec3 N=vec3(0.,0.,1.);bool hi=rr<51.||abs(rr-300.)<81.;if(hi&&mo.z>.002&&rg<.5){float o=mix(.14,1.1,L);N=normalize(vec3(hgt(w-vec2(o,0.))-hgt(w+vec2(o,0.)),hgt(w-vec2(0.,o))-hgt(w+vec2(0.,o)),2.*o));}
  vec3 E=vec3(cam-fw/max(per,.002),gz+cm.x/(max(per,.002)*cm.y)),I=normalize(P-E);
@@ -602,6 +605,7 @@ vec3 ground(vec3 P,float Y){vec2 w=P.xy;float q=1./max(.05,1.+Y*per),rr=length(w
  /* the low sun finds every step */
  vec3 Ld=normalize(vec3(-.62,.30,.60));float nl=max(dot(N,Ld),0.)/Ld.z;c*=mix(.46,1.,clamp(nl,0.,1.))+.62*clamp(nl-1.,0.,1.);c+=vec3(.26,.17,.06)*wm*clamp(nl-1.,0.,1.);c*=1.-.16*mo.z*s1((1.-N.z)*5.)*step(.6,l0);
  if(rr<45.&&mo.z>.01){float d=(45.-rr)/4.,tr=exp(-pow((fract(d)-.72)/.05,2.))*s1((l0-1.)/2.);c=mix(c,c*vec3(1.35,1.42,1.05)+vec3(.05,.07,.02),tr*mo.z*.8);}
+ if(ct2>.004)c=mix(c,lines(w,Y,q,c,nl),ct2);
  /* ask for a red field and it swells. ask for white and it is white */
  if(wr.x>.004){float a=length(w-mnd)*.27-tm*2.5,z=sin(a)*exp(-length(w-mnd)*.006)+.5*sin(w.y*.16+w.x*.05+tm*1.15);c=mix(c,mix(vec3(.62,.05,.10),vec3(1.,.38,.28),smoothstep(-.9,1.4,z))*(.9+.2*bl*bk),wr.x);}
  if(wr.y>.004)c=mix(c,vec3(.985,.973,.945)*mix(.80,1.,clamp(nl,0.,1.)),wr.y);
@@ -628,6 +632,7 @@ vec3 ground(vec3 P,float Y){vec2 w=P.xy;float q=1./max(.05,1.+Y*per),rr=length(w
  /* you: a shade right under you, and the light you carry */
  {vec2 o=w-me.xy;float d=length(o),ht=max(0.,oz-1.7-P.z);c*=1.-.42*exp(-d*d/(1.5+ht*ht*.05))*exp(-ht*.10);c+=mix(vec3(.16,.42,1.),vec3(.45,.62,1.),exp(-d*d/3.))*exp(-d*d/11.)*(.10+.42*nt)*exp(-ht*.3);float rn=d-2.35;vec3 sp=.5+.5*cos(6.2832*(rn*.9+vec3(0.,.33,.67)));c+=sp*exp(-rn*rn*3.4)*(.055+.12*nt)*exp(-ht*.3);}
  {float t=tm-rip.z;if(t>0.&&t<9.){float d=length(w-rip.xy);c*=1.+.55*exp(-pow((d-t*19.)/4.,2.))*exp(-t*.5);}}
+ if(ctl>.004&&(rr<455.||L<.2))c=mix(c,lines(w,Y,q,c,nl),ctl*(1.-smoothstep(447.,460.,rr+9.*sin(an*7.)+5.*sin(an*13.+2.))));
  /* the land hears. the sound you play walks outward from you as light: low is rose, middle is blue, high is almost white */
  if(sndv.x>.004){float d=length(w-me.xy),a=d*sndv.z;if(a<.96){vec3 s=texture2D(htx,vec2(sndv.y-a,.5)).rgb;float k=sndv.x*exp(-a*1.35)*smoothstep(1.6,4.,d);c*=1.-.30*sndv.x*exp(-a*1.7);c=mix(c,vec3(1.,.16,.56)*(.7+.5*nt),k*s.r*.92);c=mix(c,vec3(.16,.50,1.)*(.8+.4*nt),k*s.g*.66);c+=vec3(.55,.95,1.)*k*s.b*.50;}}
  float fg=smoothstep(50.,700.,Y)*(1.-L);c=mix(c,mix(S1,hz,.35)*mix(.96,.62,nite),fg*.66);c=mix(c,S1*mix(1.,.8,nite),smoothstep(500.,5000.,Y)*.75*(1.-L));
@@ -964,8 +969,8 @@ function pane(o,q){const p={id:++pid,o,x:0,y:0,z:0,rot:0,s:1,g:0,on:1,hot:0,st:0
 /* his places, standing in their landscapes */
 const LAY=[ISL,MES,[[-26,23],[16,30],[-14,-28],[28,-23]],[[-14,22],[16,-22]],[[-15,22],[15,-22]],[[-38,22],[0,30],[38,22],[-21,-28],[21,-28]]];
 function settle(){DOORS.forEach(d=>{d.k=AREA.indexOf(d.t);const L=LAY[d.k],a=ARC(d.k)+Math.PI/2;d.pl=[];L.forEach(([u,v],i)=>{const[x,y]=spotAt(d.k,u,v),sd=v>0?-1:1,rot=-a-sd*.62;if(d.w){if(i>=d.w.length)return;const w=d.w[i];d.pl.push(pane(panels[w],{x,y,rot,hw:6.3,hh:8.4,s:.86,w,d,i,home:1,grid:.175,n:[Math.sin(rot),-Math.cos(rot)],u:[Math.cos(rot),Math.sin(rot)]}))}else{const m=MAPS[i+1];d.pl.push(pane(chart.st[i+1],{x,y,rot:0,hw:4.2,hh:3.4,s:1.7,map:m,d,i,home:1,stone:1,n:[Math.sin(rot),-Math.cos(rot)],u:[Math.cos(rot),Math.sin(rot)]}))}})})}
-function paneTick(land){layTick();S.wk=ease(S.wk||0,land&&S.wall&&ST.l<5?1:0,3);const dm=land&&S.map==='doors',cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);for(const p of panes){const dx=p.x-S.x,dy=p.y-S.y,r=p.r=Math.hypot(dx,dy);p.g=ease(p.g,dm&&p.on&&!(p.wait>S.t)&&S.sp<.4&&r<(p.home?150:220)&&!(p.home&&p!==stage&&S.wk>.3&&r<90)?1:0,p.home?1.5:2.6);p.hot=ease(p.hot,p===hover||p===stage?1:0,9);
-    const T=p===stage?p.sg:p.h;for(let i=0;i<5;i++){const k=['x','y','z','rot','s'][i];if(p[k]!==T[i])if(p.wait>S.t)break;p[k]=Math.abs(p[k]-T[i])<1e-3?T[i]:ease(p[k],T[i],p.li!=null&&ST.l&&p!==stage?2.2:5)}
+function paneTick(land){layTick();S.wk=ease(S.wk||0,land&&S.wall&&(ST.l<5||ST.l===8)?1:0,3);const dm=land&&S.map==='doors',cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);for(const p of panes){const dx=p.x-S.x,dy=p.y-S.y,r=p.r=Math.hypot(dx,dy);p.g=ease(p.g,dm&&p.on&&!(p.wait>S.t)&&S.sp<.4&&r<(p.home?150:220)&&!(p.home&&p!==stage&&S.wk>.3&&r<90)?1:0,p.home?1.5:2.6);p.hot=ease(p.hot,p===hover||p===stage?1:0,9);
+    const T=p===stage?p.sg:p.h;for(let i=0;i<5;i++){const k=['x','y','z','rot','s'][i];if(p[k]!==T[i])if(p.wait>S.t)break;p[k]=Math.abs(p[k]-T[i])<1e-3?T[i]:ease(p[k],T[i],p.li!=null&&(ST.l||p.inn)&&p!==stage?(p.inn===1?3.2:2.2):5)}
     /* ride through one of his places and you are inside it */
     if(p.home&&dm&&p.g>.5&&S.alt<9&&!tube){const f=-(dx*p.n[0]+dy*p.n[1]),u=-(dx*p.u[0]+dy*p.u[1]);if(p.f0>0&&f<=0&&r<9&&Math.abs(u)<p.hw*p.s*(p.stone?.7:.9)){p.f0=0;inside(p);return}p.f0=f}}
   for(let i=panes.length-1;i>=0;i--)if(!panes[i].on&&panes[i].g<.02&&!panes[i].home){if(panes[i].own)gl.deleteBuffer(panes[i].o.b);panes.splice(i,1)}
@@ -1148,9 +1153,11 @@ function offWall(x,y){let a=1e9,b=-1e9,c=1e9,d=-1e9,n=0;for(const p of panes){if
 function endWall(k){const t=S.wall&&S.wall.t;S.wall=null;if(t&&!t.tmp&&!t.dock&&t.txt.trim().toLowerCase()!==k&&t.b0){[t.x,t.y,t.rot,t.scl,t.lift]=t.b0;t.b0=null;t.form=0}for(const t of things.filter(t=>t.tmp&&!t.dock&&t.txt.trim().toLowerCase()!==k))things.splice(things.indexOf(t),1)}
 
 /* ==== the study. palettes are read from his own code. layouts: four are his, from ONAROOM and BIRDSONG ==== */
-const hx=s=>[0,2,4].map(i=>parseInt(s.slice(i,i+2),16)/255),ST={p:0,l:0,k:0,now:[[.16,.27,.15],[.5,.6,.25],[.05,.3,.93],[.24,.6,1]],b:[[.97,.58,.75],[1,.93,.96]],c:null,hit:[]};
+const hx=s=>[0,2,4].map(i=>parseInt(s.slice(i,i+2),16)/255),ST={p:1,l:0,n:1,k:0,now:[[.16,.27,.15],[.5,.6,.25],[.05,.3,.93],[.24,.6,1]],b:[[.97,.58,.75],[1,.93,.96]],c:null,hit:[]};
 /* name, from, sky: horizon low mid top, dim, meadow dark light, road deep light, blossom dark light */
 const PALS=[['as it is','the live land'],
+['contour','old sketches','d7d9dd b4b6be 4a5070 070916',.75,'8b8b8d d6d6d6','1c5f8e 3f8cc0','e9e9ea ffffff'],
+['rivers','old sketches','d7d9dd b4b6be 4a5070 070916',.75,'8b8b8d d6d6d6','1c5f8e 3f8cc0','e9e9ea ffffff'],
 ['dawn rose','onaroom','fbe3d2 f8c4bc cf7fa8 4e489c',.5,'3a3f66 a98bb8','8d4f9e f2a6c0','cf5f94 fff1ea'],
 ['apricot mist','onaroom','f8dcd2 f6bd92 e8a47c 4b7fc9',.35,'5c6a3a d8b46a','2f62b8 7fb4ef','e8743a fff0dc'],
 ['cyanotype','onaroom','5f9bd8 2b67a8 153a6b 091933',1,'0c2242 2b67a8','8fc0ee eaf5ff','bcdcf8 ffffff'],
@@ -1160,9 +1167,9 @@ const PALS=[['as it is','the live land'],
 ['jefe','jefe','51f9e0 00b6fd 017cfe 06124a',1,'061a5e 0e7fc4','fe35bd fd8b18','ffb03a ffff66'],
 ['mint room','onaroom','eefcf5 9fe3cf 5cc9b0 1f8a7a',.15,'2b7f74 b6ecd2','6a5acf c4baf5','f0b8d8 ffffff'],
 ['apple park','apple park','f0e2c0 e8ddc3 88a9b4 145670',.25,'5d6b34 c9b45c','074f73 4fa0c0','962909 f0a04a']].map(p=>({n:p[0],f:p[1],s:p[2]&&p[2].split(' ').map(hx),d:p[3],g:p[4]&&p[4].split(' ').map(hx),r:p[5]&&p[5].split(' ').map(hx),b:p[6]&&p[6].split(' ').map(hx)}));
-function stTick(){const P=PALS[ST.p],e=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),k=still?1:.05;ST.k+=((ST.p?1:0)-ST.k)*k;if(ST.p){ST.now=[P.g[0],P.g[1],P.r[0],P.r[1]].map((t,i)=>e(ST.now[i],t,k));ST.b=P.b.map((t,i)=>e(ST.b[i],t,k));const T=[...P.s,mixc(P.s[3],[.05,.05,.12],.4),P.s[1]];ST.c=ST.c?ST.c.map((c,i)=>e(c,T[i],k)):T;ST.d=(ST.d??P.d)+(P.d-(ST.d??P.d))*k}if(ST.c&&ST.k>.002){NOW.c=NOW.c.map((c,i)=>e(c,ST.c[i],ST.k));NOW.dim+=(ST.d-NOW.dim)*ST.k}}
+function stTick(){const kk=still?1:.05,nn=PALS[ST.p].n;ST.ct=(ST.ct||0)+((nn==='contour'?1:0)-(ST.ct||0))*kk;ST.c2=(ST.c2||0)+((nn==='rivers'?1:0)-(ST.c2||0))*kk;const P=PALS[ST.p],e=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),k=still?1:.05;ST.k+=((ST.p?1:0)-ST.k)*k;if(ST.p){ST.now=[P.g[0],P.g[1],P.r[0],P.r[1]].map((t,i)=>e(ST.now[i],t,k));ST.b=P.b.map((t,i)=>e(ST.b[i],t,k));const T=[...P.s,mixc(P.s[3],[.05,.05,.12],.4),P.s[1]];ST.c=ST.c?ST.c.map((c,i)=>e(c,T[i],k)):T;ST.d=(ST.d??P.d)+(P.d-(ST.d??P.d))*k}if(ST.c&&ST.k>.002){NOW.c=NOW.c.map((c,i)=>e(c,ST.c[i],ST.k));NOW.dim+=(ST.d-NOW.dim)*ST.k}}
 /* ways to browse. each gives a place, a height, a turn and a size for picture i of n, seen from where you asked */
-const GA=2.39996,LAYS=[['wall','the live land'],['ring','onaroom'],['fan','onaroom'],['carousel','onaroom'],['cascade','onaroom'],['scatter','new'],['river','new'],['constellation','new']];
+const GA=2.39996,LAYS=[['wall','the live land'],['ring','onaroom'],['fan','onaroom'],['carousel','onaroom'],['cascade','onaroom'],['scatter','new'],['river','new'],['constellation','new'],['pods','old sketches']],INS=[['from the orb','new'],['rain','old sketches'],['dividing cell','old sketches']];
 function layP(i,n,m){const f=i/n,ht=v=>v,j=hash(i,5,9)-.5;
  if(m===1){const a=f*TAU,t=i%3;return[a+.17,34+t*7,1.4+t*6.6+Math.sin(a*3)*1.6,.86]}
  if(m===2){const t=i%3,a=(Math.floor(i/3)/(Math.ceil(n/3)-1)-.5)*1.32*Math.PI*.60;return[a,27+t*9,.9+t*6.9+Math.cos(a*1.6)*2.2,.70+t*.16]}
@@ -1170,17 +1177,23 @@ function layP(i,n,m){const f=i/n,ht=v=>v,j=hash(i,5,9)-.5;
  if(m===4){const c=i%6,r=Math.floor(i/6),x=(c-2.5)*(9.6+r*2.6)+(r%2?4.2:0)+j*1.8,y=26+r*15;return[Math.atan2(x,y),Math.hypot(x,y),.6+r*7.6+Math.sin(c*.7)*1.1,.80+r*.16]}
  if(m===5){const R=22+Math.sqrt(i+.6)*19,a=((i*GA)%TAU-Math.PI)*.40;return[a,R,.3+(i%3===2?9+j*6:0),.62+.34*hash(i,2,4)+R*.006]}
  if(m===7){const c=i%6,a=(c-2.5+(hash(i,1,6)-.5)*.8)*.34,R=100+hash(i,4,2)*70;return[a,R,5+Math.floor(i/6)*11+hash(i,7,3)*6,1.5+hash(i,3,3)*.8]}
+ if(m===8){/* seats around one centre, each ring a step higher */const N=[4,6,8];let r=0,k=i;while(r<2&&k>=N[r]){k-=N[r];r++}const a=((k+.5)/N[r]-.5)*(2.5-r*.25);return[a,[23,37,54][r],[.3,5.2,11.5][r],[.62,.84,1.1][r]]}
  return null}
-function layTick(){const W=S.wall;if(!W)return;if(ST.l)W.t&&(W.t.lift=(W.lf=W.lf??W.t.lift));const L=panes.filter(p=>!p.home&&p.on&&p.it&&p.li!=null);for(const p of L){if(!p.h0)p.h0=p.h.slice();if(!ST.l){p.h=p.h0;continue}
+function layTick(){const W=S.wall;if(!W)return;if(ST.l)W.t&&(W.t.lift=(W.lf=W.lf??W.t.lift));const L=panes.filter(p=>!p.home&&p.on&&p.it&&p.li!=null);for(const p of L){if(!p.h0)p.h0=p.h.slice();arrive_(p,L);if(!ST.l){p.h=p.h0;continue}
   let x,y,z,rot,s;if(ST.l===6){/* the river: they stand along your road. riding is browsing */const o=ST.o,k=p.li,d=(Math.hypot(o[0],o[1])<50?64:20)+k*11,sx=k%2?1:-1,X=o[0]+Math.sin(o[2])*d,Y=o[1]+Math.cos(o[2])*d;let b=[X,Y],bd=1e9;for(let u=-26;u<=26;u+=1.5){const q=[X+Math.cos(o[2])*u,Y-Math.sin(o[2])*u],v=Math.abs(rsd(...q));if(v<bd){bd=v;b=q}}if(bd>4)b=[X,Y];x=b[0]+Math.cos(o[2])*sx*(11.5+k*.12);y=b[1]-Math.sin(o[2])*sx*(11.5+k*.12);z=.4;rot=-o[2]-sx*.50;s=1.12}
   else{const q=layP(p.li,p.ln,ST.l),a=ST.o[2]+q[0];x=ST.o[0]+Math.sin(a)*q[1];y=ST.o[1]+Math.cos(a)*q[1];z=q[2]+(ST.l===4||ST.l===5?0:ST.o[3]-hgt(x,y));rot=-a;s=q[3]}
   p.h=[x,y,Math.max(z,.2),rot,s]}}
 /* they leave the orb one after another, as loose dots, and find their places */
-function layIn(p,i,n){p.li=i;p.ln=n;if(!ST.l)return;const o=orbAt();p.x=o[0];p.y=o[1];p.z=o[2]-hgt(o[0],o[1])+2;p.s=.06;p.wait=S.t+.05+i*.07}
-function stDraw(){if(S.place!=='land'||S.sp>.3||S.help)return;const c=Math.max(1,Math.round((V.w<560?1.2:1.35)*dpr))/dpr,P=PALS[ST.p],L=LAYS[ST.l];ST.hit=[];[[P.n,P.f],[L[0],L[1]]].forEach(([a,b],i)=>{const y=(20+i*42)*c,w=name_(a,'w').w*c,v=name_(b,'y').w*c*.8;tag_(a,'w',14+w/2,y,c,1);tag_(b,'y',14+v/2,y+17*c,c*.8,1);ST.hit.push([0,y-14*c,14+Math.max(w,v)+14,y+27*c])})}
+function layIn(p,i,n){p.li=i;p.ln=n;p.inn=ST.n;if(!ST.l&&!ST.n)return;if(ST.n===1){/* rain: it falls into place */p.wait=S.t+.2+hash(i,3,8)*1.5;p.dry=1;if(!(S.t-(ST.rain??-99)<4))ST.rain=S.t;return}
+ if(ST.n===2){/* one becomes two becomes four */p.wait=S.t+.15+(i?1+Math.floor(Math.log2(i)):0)*.62;p.dry=1;return}
+ const o=orbAt();p.x=o[0];p.y=o[1];p.z=o[2]-hgt(o[0],o[1])+2;p.s=.06;p.wait=S.t+.05+i*.07}
+function arrive_(p,L){if(!p.dry||p.wait>S.t)return;p.dry=0;if(p.inn===1){[p.x,p.y,p.z,p.rot,p.s]=p.h;p.z+=46;S.rip=[p.h[0],p.h[1],S.t]}else{const i=p.li,m=i?L.find(q=>q.li===i-(1<<Math.floor(Math.log2(i)))):null;if(m&&!m.dry){p.x=m.x;p.y=m.y;p.z=m.z;p.rot=m.rot;p.s=m.s*.9;p.g=.8;m.s*=.72}else{const a=ST.o[2],r=30;p.x=ST.o[0]+Math.sin(a)*r;p.y=ST.o[1]+Math.cos(a)*r;p.z=6;p.rot=-a;p.s=1.2}}}
+/* a curtain of rain comes with them */
+const RN=1500;let rbuf=null;function rainDraw(zoom){const t=S.t-(ST.rain??-99);if(t>3.6||S.place!=='land')return;rbuf=rbuf||dyn(RN*4);const F=rbuf.F,s=Math.sin(ST.o[2]),c=Math.cos(ST.o[2]);let k=0;for(let i=0;i<RN;i++){const u=(hash(i,1)-.5)*90,d=8+hash(i,2)*52,h=hash(i,3),z=46-((t*30+h*46)%46),on=t>h*1.1&&t<2.2+h*1.3,x=ST.o[0]+s*d+c*u,y=ST.o[1]+c*d-s*u;for(let j=0;j<4;j++){const q=k++*7;if(!on){F[q]=1e6;continue}F[q]=x;F[q+1]=y;F[q+2]=hgt(x,y)+z+j*.42;F[q+3]=.01;const w=.5+j*.17;F[q+4]=.60*w+.28;F[q+5]=.70*w+.30;F[q+6]=1}}send(rbuf);draw(rbuf,0,0,0,1,Math.max(2.2,zoom*.17),0,0,.2,{keep:1,flt:1,ik:1})}
+function stDraw(){if(S.place!=='land'||S.sp>.3||S.help)return;const c=Math.max(1,Math.round((V.w<560?1.2:1.35)*dpr))/dpr,P=PALS[ST.p],L=LAYS[ST.l];ST.hit=[];[[P.n,P.f],[L[0],L[1]],INS[ST.n||0]].forEach(([a,b],i)=>{const y=(20+i*42)*c,w=name_(a,'w').w*c,v=name_(b,'y').w*c*.8;tag_(a,'w',14+w/2,y,c,1);tag_(b,'y',14+v/2,y+17*c,c*.8,1);ST.hit.push([0,y-14*c,14+Math.max(w,v)+14,y+27*c])})}
 function stHit(x,y){const i=ST.hit.findIndex(h=>x>=h[0]&&x<=h[2]&&y>=h[1]&&y<=h[3]);if(i<0)return false;stGo(i,1);return true}
-function stGo(i,d){if(i)ST.l=(ST.l+d+LAYS.length)%LAYS.length;else ST.p=(ST.p+d+PALS.length)%PALS.length}
-addEventListener('keydown',e=>{if(e.target.id==='type')return;const k='[];\''.indexOf(e.key);if(k<0||S.place!=='land')return;e.preventDefault();e.stopImmediatePropagation();stGo(k>1?1:0,k%2?1:-1)},true);
+function stGo(i,d){if(i===2)ST.n=((ST.n||0)+d+INS.length)%INS.length;else if(i)ST.l=(ST.l+d+LAYS.length)%LAYS.length;else ST.p=(ST.p+d+PALS.length)%PALS.length}
+addEventListener('keydown',e=>{if(e.target.id==='type')return;const k='[];\',.'.indexOf(e.key);if(k<0||S.place!=='land')return;e.preventDefault();e.stopImmediatePropagation();stGo(k>>1,k%2?1:-1)},true);
 /* touch one. it plays, opens, or grows. you stay exactly where you are */
 function run_(it,p,c={}){const small=V.w<560;
   if(it.more)find(c.q,c.src,c.pg+1,c.o);else if(it.ch)find('','youtube',1,{list:it.ch,name:it.t});else if(it.go)window.open(it.go,'_blank','noopener');
@@ -1208,7 +1221,7 @@ function hearTick(){const on=HR.it&&HR.cur&&!HR.cur.paused&&HR.cur.readyState>2,
   [[1,6],[8,48],[60,190]].forEach(([a,b],j)=>{let s=0;for(let i=a;i<b;i++)s+=F[i];s/=(b-a)*255;/* every song has its own quiet and its own loud. stretch between them */HR.mx[j]=Math.max(HR.mx[j]-.0007,s,.12);HR.mn[j]=Math.min(HR.mn[j]+.0011,s);const g=Math.max(.10,HR.mx[j]-HR.mn[j]),v=on?cl((s-HR.mn[j])/g)*sm(.02,.14,s):0;HR.lv[j]+=(v-HR.lv[j])*(v>HR.lv[j]?.55:.14);const hit=cl(cl((v-HR.sl[j])*3.4)+v*v*v*.45);HR.sl[j]+=(v-HR.sl[j])*.16;HR.ht[j]=Math.max(hit,HR.ht[j]*[.86,.80,.70][j])});
   for(let i=0;i<40;i++){const a=Math.floor(1.5*Math.pow(1.128,i)),b=Math.max(a+1,Math.floor(1.5*Math.pow(1.128,i+1)));let s=0;for(let j=a;j<b;j++)s+=F[Math.min(511,j)];const v=Math.pow(cl(s/(b-a)/255*(1+.012*i)-.12)/.88,1.35);HR.S_[i]+=(v-HR.S_[i])*(v>HR.S_[i]?.6:.16)}
   HR.hd=(HR.hd+1)%256;const o=HR.hd*4;for(let j=0;j<3;j++)HR.D[o+j]=HR.ht[j]*255;HR.D[o+3]=255;HR.dirty=1}
-function hearSet(P){const{f,u}=P;gl.uniform1i(u('htx'),3);f('pga',...ST.now[0]);f('pgb',...ST.now[1]);f('pra',...ST.now[2]);f('prb',...ST.now[3]);f('pk',ST.k);f('sndv',still?0:HR.on*(HR.b&&HR.cur===HR.b?.4:1),(HR.hd+.5)/256,60/42/256,HR.lv[0]);if(HR.dirty){HR.dirty=0;gl.activeTexture(gl.TEXTURE3);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,HR.D);gl.activeTexture(gl.TEXTURE0)}}
+function hearSet(P){const{f,u}=P;gl.uniform1i(u('htx'),3);f('pga',...ST.now[0]);f('pgb',...ST.now[1]);f('pra',...ST.now[2]);f('prb',...ST.now[3]);f('pk',ST.k);f('ctl',ST.ct||0);f('ct2',ST.c2||0);f('sndv',still?0:HR.on*(HR.b&&HR.cur===HR.b?.4:1),(HR.hd+.5)/256,60/42/256,HR.lv[0]);if(HR.dirty){HR.dirty=0;gl.activeTexture(gl.TEXTURE3);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,HR.D);gl.activeTexture(gl.TEXTURE0)}}
 /* and around the orb, a crown: every pitch in the song has its own place in the ring */
 const CB=80,CN=11;let cbuf=null;function crown(zoom){if(HR.on<.02||S.place!=='land'||S.sp>.3)return;cbuf=cbuf||dyn(CB*CN);const F=cbuf.F,o=orbAt(),z0=o[2]-1.5;let k=0;for(let i=0;i<CB;i++){const j=i<40?i:79-i,a=S.yaw+(i+.5)/CB*TAU,v=HR.S_[j]*HR.on,n=v*CN,c=hsl(205+j*4.2+S.t*8,.92,.60),R=3.7+.5*HR.lv[0],sa=Math.sin(a),ca=Math.cos(a);for(let d=0;d<CN;d++){const q=k++*7;if(d>n&&d>0){F[q]=1e6;continue}const h=d/CN,r=R+d*.17;F[q]=o[0]+sa*r;F[q+1]=o[1]+ca*r;F[q+2]=z0+d*.36;F[q+3]=.01;const w=d>=n-1?.55:.12*h;F[q+4]=c[0]+(1-c[0])*w;F[q+5]=c[1]+(1-c[1])*w;F[q+6]=c[2]+(1-c[2])*w}}send(cbuf);draw(cbuf,0,0,0,1,Math.max(2,zoom*.25),0,0,.2,{keep:1,flt:1,ik:1})}
 /* ---- a real 3D model, read here, and rebuilt from dots with its own colours ---- */
@@ -1258,7 +1271,7 @@ async function bring(f){if(!f)return;try{if(/^text\/|\.(txt|md)$/i.test(f.type||
 const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=URL.createObjectURL(f);await new Promise((a,b)=>{v.onloadeddata=a;v.onerror=b;setTimeout(b,15000)});await v.play().catch(()=>{});const t=born(relief(v,v.videoWidth,v.videoHeight),'film');t.vid=v}else born(relief(await createImageBitmap(f)),'picture');taught.go=1}catch(err){const t=born(word('that one will not open'),'words');t.shape=0}}
 $('file').onchange=e=>{picking=0;bring(e.target.files[0]);e.target.value=''};
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();bring(e.dataTransfer.files[0])});addEventListener('paste',e=>{const f=[...e.clipboardData.files][0],t=e.clipboardData.getData('text');if(f){e.preventDefault();bring(f)}else if(t&&t.length>60){e.preventDefault();page_.open(t)}});
-window.SKETCH={KEY,HR,hear,hush,model,dotsOf,run_,keep,SEED,SHELF,CHAN,panes,find,LOOK,tool,touch,arrive,flyTo,rsd,aloc,names,AREA,ARC,get stage(){return stage},get tube(){return tube},get asked(){return asked},SHARP,orbAt,doorAt,hgt,treeAt,petal,portTo,light:LT,nav:u=>{location.href=u},DOORS,WORLDS,ring,intro,rideTo,through,get seen(){return seen},chart,setMap,bend,road,fish,get unproj(){return unproj},get garden(){return garden},get inv(){return inv},room,page_,wild,openInv,act,set picked(v){picked=v},get picked(){return picked},S,I,K,things,tick,proj,get V(){return V},get plates(){return plates},get beside(){return beside},get dots(){return dots},get all(){return all}};
+window.SKETCH={ST,PALS,LAYS,INS,KEY,HR,hear,hush,model,dotsOf,run_,keep,SEED,SHELF,CHAN,panes,find,LOOK,tool,touch,arrive,flyTo,rsd,aloc,names,AREA,ARC,get stage(){return stage},get tube(){return tube},get asked(){return asked},SHARP,orbAt,doorAt,hgt,treeAt,petal,portTo,light:LT,nav:u=>{location.href=u},DOORS,WORLDS,ring,intro,rideTo,through,get seen(){return seen},chart,setMap,bend,road,fish,get unproj(){return unproj},get garden(){return garden},get inv(){return inv},room,page_,wild,openInv,act,set picked(v){picked=v},get picked(){return picked},S,I,K,things,tick,proj,get V(){return V},get plates(){return plates},get beside(){return beside},get dots(){return dots},get all(){return all}};
 (document.fonts?Promise.all([document.fonts.load('30px Chi'),document.fonts.load('16px Chi')]).catch(()=>{}):Promise.resolve()).then(()=>{build();requestAnimationFrame(loop)});
 }
 }
