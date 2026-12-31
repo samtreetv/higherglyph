@@ -1170,7 +1170,16 @@ const PALS=[['as it is','the live land'],
 function stTick(){const kk=still?1:.05,nn=PALS[ST.p].n;ST.ct=(ST.ct||0)+((nn==='contour'?1:0)-(ST.ct||0))*kk;ST.c2=(ST.c2||0)+((nn==='rivers'?1:0)-(ST.c2||0))*kk;const P=PALS[ST.p],e=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),k=still?1:.05;ST.k+=((ST.p?1:0)-ST.k)*k;if(ST.p){ST.now=[P.g[0],P.g[1],P.r[0],P.r[1]].map((t,i)=>e(ST.now[i],t,k));ST.b=P.b.map((t,i)=>e(ST.b[i],t,k));const T=[...P.s,mixc(P.s[3],[.05,.05,.12],.4),P.s[1]];ST.c=ST.c?ST.c.map((c,i)=>e(c,T[i],k)):T;ST.d=(ST.d??P.d)+(P.d-(ST.d??P.d))*k}if(ST.c&&ST.k>.002){NOW.c=NOW.c.map((c,i)=>e(c,ST.c[i],ST.k));NOW.dim+=(ST.d-NOW.dim)*ST.k}}
 /* ways to browse. each gives a place, a height, a turn and a size for picture i of n, seen from where you asked */
 const GA=2.39996,LAYS=[['wall','the live land'],['ring','onaroom'],['fan','onaroom'],['carousel','onaroom'],['cascade','onaroom'],['scatter','new'],['river','new'],['constellation','new'],['pods','old sketches']],INS=[['from the orb','new'],['rain','old sketches'],['dividing cell','old sketches']];
-function layP(i,n,m){const f=i/n,ht=v=>v,j=hash(i,5,9)-.5;
+/* a phone is tall and narrow, so the same nine ideas stack upward and stand in front of you instead of around you */
+function layS(i,n,m){const j=hash(i,5,9)-.5,P=(x,y,z,s)=>[Math.atan2(x,y),Math.hypot(x,y),z,s],c=i%3,r=Math.floor(i/3);
+ if(m===1||m===3){/* a wheel ahead of you: the far side stands higher, so you see all of it */const two=m===3,t=two?i%2:0,k=two?Math.floor(i/2):i,N=two?Math.ceil((n-t)/2):n,a=k/N*TAU+t*.4+(still||!two?0:S.t*(t?.12:-.16)),R=two?(t?19:10.5):18.5,b=(1+Math.cos(a))/2;return P(Math.sin(a)*R,44+Math.cos(a)*R*.95,two?(t?6+b*12:.6+b*3):.8+b*17,two?(t?.80:.62):.66+b*.12)}
+ if(m===2)return P((c-1)*(8.6+r*1.7),27+r*7-Math.abs(c-1)*2.2,.8+r*4.3+Math.abs(c-1)*-.5,.66+r*.10);
+ if(m===4)return P((c-1)*(9.4+r*1.3)+(r%2?2.4:-2.4)+j,26+r*8,.6+r*4.0,.66+r*.10);
+ if(m===5){const R=22+Math.sqrt(i+.6)*22;return[((i*GA)%TAU-Math.PI)*(.155-R*.0004),R,.3+(i%3===2?8+j*6:i%3===1?2:0),.54+.22*hash(i,2,4)+R*.007]}
+ if(m===7){const y=84+hash(i,4,2)*34;return P((c-1+(hash(i,1,6)-.5)*.45)*19,y,1.5+r*6.1+hash(i,7,3)*2.2,1.10+hash(i,3,3)*.35)}
+ if(m===8){const N=[3,4,4,4];let q=0,k=i;while(q<3&&k>=N[q]){k-=N[q];q++}const R=[25,34,45,58][q];return[((k+.5)/N[q]-.5)*[.92,.98,.90,.80][q],R,[.3,4.6,9.8,16][q],[.58,.70,.84,1.0][q]]}
+ return null}
+function layP(i,n,m){if(V.w<560)return layS(i,n,m);const f=i/n,ht=v=>v,j=hash(i,5,9)-.5;
  if(m===1){const a=f*TAU,t=i%3;return[a+.17,34+t*7,1.4+t*6.6+Math.sin(a*3)*1.6,.86]}
  if(m===2){const t=i%3,a=(Math.floor(i/3)/(Math.ceil(n/3)-1)-.5)*1.32*Math.PI*.60;return[a,27+t*9,.9+t*6.9+Math.cos(a*1.6)*2.2,.70+t*.16]}
  if(m===3){const t=i%2,c=Math.ceil(n/2),a=Math.floor(i/2)/c*TAU+t*.17+(still?0:S.t*(t?.05:-.07));return[a,t?44:31,t?13:1.0,t?1.0:.76]}
@@ -1181,7 +1190,7 @@ function layP(i,n,m){const f=i/n,ht=v=>v,j=hash(i,5,9)-.5;
  return null}
 function layTick(){const W=S.wall;if(!W)return;if(ST.l)W.t&&(W.t.lift=(W.lf=W.lf??W.t.lift));const L=panes.filter(p=>!p.home&&p.on&&p.it&&p.li!=null);for(const p of L){if(!p.h0)p.h0=p.h.slice();arrive_(p,L);if(!ST.l){p.h=p.h0;continue}
   let x,y,z,rot,s;if(ST.l===6){/* the river: they stand along your road. riding is browsing */const o=ST.o,k=p.li,d=(Math.hypot(o[0],o[1])<50?64:20)+k*11,sx=k%2?1:-1,X=o[0]+Math.sin(o[2])*d,Y=o[1]+Math.cos(o[2])*d;let b=[X,Y],bd=1e9;for(let u=-26;u<=26;u+=1.5){const q=[X+Math.cos(o[2])*u,Y-Math.sin(o[2])*u],v=Math.abs(rsd(...q));if(v<bd){bd=v;b=q}}if(bd>4)b=[X,Y];x=b[0]+Math.cos(o[2])*sx*(11.5+k*.12);y=b[1]-Math.sin(o[2])*sx*(11.5+k*.12);z=.4;rot=-o[2]-sx*.50;s=1.12}
-  else{const q=layP(p.li,p.ln,ST.l),a=ST.o[2]+q[0];x=ST.o[0]+Math.sin(a)*q[1];y=ST.o[1]+Math.cos(a)*q[1];z=q[2]+(ST.l===4||ST.l===5?0:ST.o[3]-hgt(x,y));rot=-a;s=q[3]}
+  else{const q=layP(p.li,p.ln,ST.l),a=ST.o[2]+q[0];x=ST.o[0]+Math.sin(a)*q[1];y=ST.o[1]+Math.cos(a)*q[1];z=q[2]+(ST.l===5||ST.l===4&&V.w>=560||ST.l===7&&V.w<560?0:ST.o[3]-hgt(x,y));rot=-a;s=q[3]}
   p.h=[x,y,Math.max(z,.2),rot,s]}}
 /* they leave the orb one after another, as loose dots, and find their places */
 function layIn(p,i,n){p.li=i;p.ln=n;p.inn=ST.n;if(!ST.l&&!ST.n)return;if(ST.n===1){/* rain: it falls into place */p.wait=S.t+.2+hash(i,3,8)*1.5;p.dry=1;if(!(S.t-(ST.rain??-99)<4))ST.rain=S.t;return}
@@ -1190,7 +1199,7 @@ function layIn(p,i,n){p.li=i;p.ln=n;p.inn=ST.n;if(!ST.l&&!ST.n)return;if(ST.n===
 function arrive_(p,L){if(!p.dry||p.wait>S.t)return;p.dry=0;if(p.inn===1){[p.x,p.y,p.z,p.rot,p.s]=p.h;p.z+=46;S.rip=[p.h[0],p.h[1],S.t]}else{const i=p.li,m=i?L.find(q=>q.li===i-(1<<Math.floor(Math.log2(i)))):null;if(m&&!m.dry){p.x=m.x;p.y=m.y;p.z=m.z;p.rot=m.rot;p.s=m.s*.9;p.g=.8;m.s*=.72}else{const a=ST.o[2],r=30;p.x=ST.o[0]+Math.sin(a)*r;p.y=ST.o[1]+Math.cos(a)*r;p.z=6;p.rot=-a;p.s=1.2}}}
 /* a curtain of rain comes with them */
 const RN=1500;let rbuf=null;function rainDraw(zoom){const t=S.t-(ST.rain??-99);if(t>3.6||S.place!=='land')return;rbuf=rbuf||dyn(RN*4);const F=rbuf.F,s=Math.sin(ST.o[2]),c=Math.cos(ST.o[2]);let k=0;for(let i=0;i<RN;i++){const u=(hash(i,1)-.5)*90,d=8+hash(i,2)*52,h=hash(i,3),z=46-((t*30+h*46)%46),on=t>h*1.1&&t<2.2+h*1.3,x=ST.o[0]+s*d+c*u,y=ST.o[1]+c*d-s*u;for(let j=0;j<4;j++){const q=k++*7;if(!on){F[q]=1e6;continue}F[q]=x;F[q+1]=y;F[q+2]=hgt(x,y)+z+j*.42;F[q+3]=.01;const w=.5+j*.17;F[q+4]=.60*w+.28;F[q+5]=.70*w+.30;F[q+6]=1}}send(rbuf);draw(rbuf,0,0,0,1,Math.max(2.2,zoom*.17),0,0,.2,{keep:1,flt:1,ik:1})}
-function stDraw(){if(S.place!=='land'||S.sp>.3||S.help)return;const c=Math.max(1,Math.round((V.w<560?1.2:1.35)*dpr))/dpr,P=PALS[ST.p],L=LAYS[ST.l];ST.hit=[];[[P.n,P.f],[L[0],L[1]],INS[ST.n||0]].forEach(([a,b],i)=>{const y=(20+i*42)*c,w=name_(a,'w').w*c,v=name_(b,'y').w*c*.8;tag_(a,'w',14+w/2,y,c,1);tag_(b,'y',14+v/2,y+17*c,c*.8,1);ST.hit.push([0,y-14*c,14+Math.max(w,v)+14,y+27*c])})}
+function stDraw(){if(S.place!=='land'||S.sp>.3||S.help)return;const c=Math.max(1,Math.round((V.w<560?1.2:1.35)*dpr))/dpr,P=PALS[ST.p],L=LAYS[ST.l];ST.hit=[];[[P.n,P.f],[L[0],L[1]],INS[ST.n||0]].forEach(([a,b],i)=>{const y=(20+i*42)*c,w=name_(a,'w').w*c,v=name_(b,'y').w*c*.8;const day=NOW.dim<.55;tag_(a,day?'v':'w',14+w/2,y,c,1);tag_(b,day?'b':'y',14+v/2,y+17*c,c*.8,1);ST.hit.push([0,y-14*c,14+Math.max(w,v)+14,y+27*c])})}
 function stHit(x,y){const i=ST.hit.findIndex(h=>x>=h[0]&&x<=h[2]&&y>=h[1]&&y<=h[3]);if(i<0)return false;stGo(i,1);return true}
 function stGo(i,d){if(i===2)ST.n=((ST.n||0)+d+INS.length)%INS.length;else if(i)ST.l=(ST.l+d+LAYS.length)%LAYS.length;else ST.p=(ST.p+d+PALS.length)%PALS.length}
 addEventListener('keydown',e=>{if(e.target.id==='type')return;const k='[];\',.'.indexOf(e.key);if(k<0||S.place!=='land')return;e.preventDefault();e.stopImmediatePropagation();stGo(k>>1,k%2?1:-1)},true);
