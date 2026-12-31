@@ -40,14 +40,47 @@ Credits and licences: see `LICENSES.md`.
 ## ✶ Dingbat dictionary (dingbats.html)
 Type words ("kid shooting basketball", "bar graph") and the page draws matching symbols in glyphs, from 7,980 open symbols. Four mark shelves switch the symbols that fill each shape. Demo film: `glyph-story.mp4`.
 
-## 🚪 The ride (index.html, also ride.html)
-You start as an orb. The plus inside it becomes four glass paths on a round hill of cherry trees, and one of them is the road. Six doors stand along it: **call · make · sing · play · read · grow**. Ride through a door and its places stand around you. In front of each place are the same three arches: **READ** (what it is and the one idea it teaches), **SHARE** (its link), **OWN** (its code). Forward is where the morning is: one trip round the road is one day.
+## 🚪 The land (index.html, also ride.html)
+You are an orb with a plus in it. Press it and you are standing in a round garden of cherry trees. Six doors stand around the hill: **call · make · play · read · sing · grow**. Each one leads to its own country with its own ground and its own hour of the day. Seen from space, the whole land is the logo.
 
-- Phone: push up to go, touch a door, pull down to leave.
-- Laptop: arrow keys, Enter to go in, Escape to leave, 1 to 6 fold the land.
-- Touch a cherry tree and its six flowers are the six doors. Pick one and you fly there.
-- What you can touch is made of glyphs. The ground is smooth, so what is alive stands out.
-- One file, no account, no build step. It keeps one small note on your own device: which doors you have been through.
+| do this | and |
+|---|---|
+| ⬆️ push up, or arrow keys | go. the road carries you |
+| 🕊 space, or push further | fly. twice on a keyboard, stay up |
+| 💨 shift, or one more finger | turbo. twice, supersonic |
+| ✍️ tap letters | write in the land |
+| 🌅 hold **H**, click a word or picture | hang it on the horizon |
+| 🔎 hold **S**, click a word | search with it. click empty land to just browse |
+| 🌍 hold **M** | see it all from space, then touch a place to fly there |
+| ⌨️ hold **/** (on a phone, hold a finger still) | see every key |
+
+Touching things never moves you. They open where they stand.
+
+### 🔎 Sixteen shelves
+Write a word, touch it, pick **find**. Or touch a door and pick **more**. What comes back stands around you as a wall of pictures. None of these ask for an account or a key.
+
+| shelf | from |
+|---|---|
+| films, books, games | [Internet Archive](https://archive.org). The games run right there |
+| videos | [PeerTube](https://joinpeertube.org), through Sepia Search |
+| youtube | the TREEKID list and 21 channels, or paste any channel, list or video link. Searching all of YouTube needs a key of your own, which stays on your device |
+| music | [netlabel records](https://archive.org/details/netlabels) and [Jamendo](https://www.jamendo.com), through Openverse |
+| radio | live stations, from [Radio Browser](https://www.radio-browser.info) |
+| sounds | Internet Archive and [Freesound](https://freesound.org), through Openverse |
+| birds, nature | [iNaturalist](https://www.inaturalist.org), with calls from [Wikimedia Commons](https://commons.wikimedia.org) |
+| wiki | [Wikipedia](https://www.wikipedia.org) |
+| art | [Art Institute of Chicago](https://www.artic.edu) |
+| photos, space | Wikimedia Commons and [Openverse](https://openverse.org) |
+| 3D | [Poly Haven](https://polyhaven.com), all CC0. Touch one and it grows out of dots |
+| mine | every project of samtreetv that has a page. New ones show up by themselves |
+
+Write a web address (like `apple.com`) and **time** shows it in every year it was alive, from the Wayback Machine.
+
+### 🔊 The land hears
+Play a song, a station or a bird and it rides with you. Low sounds roll outward over the ground as rose light, the middle as blue, the high as white, and every pitch has its place in the crown around the orb. Escape stops it, or **quiet** in your orb.
+
+- Works belong to the people who made them. Names and licences show with each one.
+- One file, no build step. It keeps two small notes on your own device: which doors you have been through, and a YouTube key if you gave it one.
 
 The meadow comes from BIRDSONG, the terraces from Treescape, the blue glass and the oil colours from TREEKID. The home page before this one lives on at `orb.html`.
 
@@ -55,4 +88,4 @@ The meadow comes from BIRDSONG, the terraces from Treescape, the blue glass and 
 Type a word and move your pointer: each letter is a bevelled, faceted surface whose facets take a rainbow colour from the way they face and a glow from the light. Looks: smooth, poly facets, iridescent; cream or dark ground. Film: `rainbow-poly.mp4`.
 
 
-**Site map:** `index.html` is the ride. `orb.html` is the orb that opens any file. `field.html` is the HIGHERGLYPH interface (stage, binders, vending, B1-RD, AX-OL, touch mode, draw with words). The original landing with gallery and credits is now `about.html`.
+**Site map:** `index.html` is the land. `orb.html` is the orb that opens any file. `field.html` is the HIGHERGLYPH interface (stage, binders, vending, B1-RD, AX-OL, touch mode, draw with words). The original landing with gallery and credits is now `about.html`.
