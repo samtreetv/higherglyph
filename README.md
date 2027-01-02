@@ -45,25 +45,33 @@ You are an orb with a plus in it. Press it and you are standing in a round garde
 
 | do this | and |
 |---|---|
-| ⬆️ push up, or arrow keys | go. the road carries you |
-| 🕊 space, or push further | fly. twice on a keyboard, stay up |
-| 💨 shift, or one more finger | turbo. twice, supersonic |
-| ✍️ tap letters | write in the land |
+| ⬆️ **W A S D**, arrow keys, or push up | go, steer, slow. the road carries you |
+| 🕊 **E** or space (phone: push further) | up. let go and you stay right there. **S** comes down |
+| 🎚 scroll over the land | nudge your height, a hair at a time |
+| 💨 **Q**, shift, or one more finger | turbo. shift twice, supersonic. three times, super turbo. **then Q, light speed** |
+| ✍️ **return**, or any free letter | write in the land. **shift return** rides to the nearest door |
+| 🎨 **tab** / **shift tab** | next colour / next style, for a word or a cube. while you write, up and down turn the style's dial |
+| 🍎 **`** or the *emoji* button | turns "apple eyes" into 🍎👀, and back |
+| 🏷 tap **H** with something open | its title hangs on the horizon. on a scroll, the line you are reading. short text you paste hangs there too |
+| 📜 the little scroll beside a wiki page, or **shift R** | reads it as a scroll you drive along |
+| 🌕 **shift N** | change the sky: moonlit, or the land's own hours |
+| 📷 camera in your orb | touch your orb, press *take me out*, or escape |
 | 🌅 hold **H**, click a word or picture | hang it on the horizon |
-| 🔎 hold **S**, click a word | search with it. click empty land to just browse |
+| 🔎 hold **R**, click a word | search with it. click empty land to just browse |
 | 🌍 hold **M** | see it all from space, then touch a place to fly there |
-| ⌨️ hold **/** (on a phone, hold a finger still) | see every key |
+| ℹ️ **I**, or *info* (on a phone, hold a finger still) | every key on one screen. again, or just go, and it closes. hold **/** works too |
 
 Touching things never moves you. They open where they stand.
 
-### 🔎 Sixteen shelves
+### 🔎 Seventeen shelves
 Write a word, touch it, pick **find**. Or touch a door and pick **more**. What comes back stands around you as a wall of pictures. None of these ask for an account or a key.
 
 | shelf | from |
 |---|---|
 | films, books, games | [Internet Archive](https://archive.org). The games run right there |
 | videos | [PeerTube](https://joinpeertube.org), through Sepia Search |
-| youtube | the TREEKID list and 21 channels, or paste any channel, list or video link. Searching all of YouTube needs a key of your own, which stays on your device |
+| youtube | all of it, and its channels (write `@name`). YouTube does not let a page search it, so your words go to [Piped](https://github.com/TeamPiped/Piped) or [Invidious](https://invidious.io), open source and run by volunteers. The films play from YouTube. If they are all asleep you get the TREEKID list and 21 channels. Paste any link and it plays |
+| classical | real recordings that are free, from Wikimedia Commons |
 | music | [netlabel records](https://archive.org/details/netlabels) and [Jamendo](https://www.jamendo.com), through Openverse |
 | radio | live stations, from [Radio Browser](https://www.radio-browser.info) |
 | sounds | Internet Archive and [Freesound](https://freesound.org), through Openverse |
@@ -89,3 +97,7 @@ Type a word and move your pointer: each letter is a bevelled, faceted surface wh
 
 
 **Site map:** `index.html` is the land. `orb.html` is the orb that opens any file. `field.html` is the HIGHERGLYPH interface (stage, binders, vending, B1-RD, AX-OL, touch mode, draw with words). The original landing with gallery and credits is now `about.html`.
+
+Emoji words: [emojilib](https://github.com/muan/emojilib) (MIT), packed into the page.
+
+`ride.html` is the land as it was on December 31, 2026, kept as a spare.
