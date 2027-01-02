@@ -52,6 +52,7 @@ You are an orb with a plus in it. Press it and you are standing in a round garde
 | ✍️ **return**, or any free letter | write in the land. **shift return** rides to the nearest door |
 | 🎨 **tab** / **shift tab** | next colour / next style, for a word or a cube. while you write, up and down turn the style's dial |
 | 🍎 **`** or the *emoji* button | turns "apple eyes" into 🍎👀, and back |
+| 🧊 write **jack**, then **shift return** | a saved word becomes its video, in a cube. again, and it is gone. save your own: a name, a space, a YouTube link, shift return |
 | 🏷 tap **H** with something open | its title hangs on the horizon. on a scroll, the line you are reading. short text you paste hangs there too |
 | 📜 the little scroll beside a wiki page, or **shift R** | reads it as a scroll you drive along |
 | 🌕 **shift N** | change the sky: moonlit, or the land's own hours |
